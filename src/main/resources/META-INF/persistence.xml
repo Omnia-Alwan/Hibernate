@@ -1,0 +1,30 @@
+<!--
+You can configure Hibernate in multiple ways. In native Hibernate and JPA. In this project, and preferably,
+we are using JPA APIs/ config so that in case we changed to a different vendor ,eg. openLink, we won't
+change the code, as JPA is the standard
+-->
+<persistence xmlns="http://java.sun.com/xml/ns/persistence" version="2.0">
+    <persistence-unit name="hibernate-demo">
+        <description>
+            Hibernate demo
+        </description>
+
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <properties>
+            <property name="packagesToScan" value="omnia.hibernatedemo1"/>
+            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/hibernate_db"/>
+            <property name="javax.persistence.jdbc.user" value="root"/>
+            <property name="javax.persistence.jdbc.password" value="Sillysql1!"/>
+            <property name="javax.persistence.schema-generation.database.action" value="drop-and-create" />
+            <property name="hibernate.dialect"    value="org.hibernate.dialect.MySQL8Dialect" />
+            <property name="hibernate.cache.provider_class" value="org.hibernate.cache.NoCacheProvider"/>
+            <property name="hibernate.id.new_generator_mappings" value="false"/>
+            <property name="hibernate.show_sql"   value="true" />
+            <!--<property name="hibernate.format_sql" value="true" />-->
+        </properties>
+    </persistence-unit>
+
+
+
+</persistence>
